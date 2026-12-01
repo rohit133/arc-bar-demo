@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arc Bar</title>
+  <meta name="description" content="A command bar for your browser. Search open tabs, bookmarks and history from one input." />
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <nav class="topbar">
+    <span class="wordmark">Arc Bar</span>
+    <span class="dim">Chromium and Safari extension</span>
+  </nav>
+
+  <header class="bay">
+    <h1>Every tab, bookmark and page you have seen. One input.</h1>
+    <p class="lede">
+      One input for every open tab, bookmark and page you have visited.
+      Keyword shortcuts take you straight to Google, YouTube or GitHub.
+      Built for Chromium browsers and Safari.
+    </p>
+    <p class="press">Press <kbd>⌘</kbd><kbd>K</kbd> on any page</p>
+  </header>
+
+  <section class="stage" aria-label="Live demo">
+    <p class="caption">This is the real component. Type in it.</p>
+    <div id="bar"></div>
+    <p class="caption dim">
+      Try <code>g: weather</code>, <code>gh: react</code>, or just start typing.
+    </p>
+  </section>
+
+  <section class="grid" aria-label="Features">
+    <article>
+      <h2>One input, every source</h2>
+      <p>Open tabs, bookmarks and history resolve into a single ranked list with duplicates collapsed. Results group under plain headings so you can see what you are looking at.</p>
+    </article>
+    <article>
+      <h2>Keyword search</h2>
+      <p>Type <code>g:</code> for Google, <code>y:</code> for YouTube, <code>gh:</code> for GitHub. Add your own in settings by pasting any search URL. Edit or remove them at any time.</p>
+    </article>
+    <article>
+      <h2>Filter without leaving the keyboard</h2>
+      <p>Arrow left and right to move between All, Tabs, Bookmarks and History. Arrow up and down to pick. Return to open. Escape to dismiss.</p>
+    </article>
+    <article>
+      <h2>Nothing leaves your browser</h2>
+      <p>No network requests, no analytics, no account. Your history and bookmarks are read locally and never transmitted. The overlay runs in a closed shadow root, so the page you are on cannot read what you type.</p>
+    </article>
+    <article>
+      <h2>Works inside frames</h2>
+      <p>The hotkey is answered even when focus sits in an embedded editor or composer, which is where most command bars quietly stop working.</p>
+    </article>
+    <article>
+      <h2>Yours to shape</h2>
+      <p>Rebind the in-page shortcut, choose which sources are searched, and replace the new tab page with the bar itself.</p>
+    </article>
+  </section>
+
+  <section class="install" aria-label="Install">
+    <h2>Install</h2>
+
+    <div class="cols">
+      <div>
+        <h3>Chrome, Brave, Edge, Arc</h3>
+        <ol>
+          <li>Open <code>chrome://extensions</code></li>
+          <li>Turn on <strong>Developer mode</strong></li>
+          <li>Choose <strong>Load unpacked</strong> and select the project folder</li>
+          <li>Set your shortcuts at <code>chrome://extensions/shortcuts</code></li>
+        </ol>
+        <p class="note">Chromium ignores suggested keys for an extension that has already registered one, so set them by hand the first time.</p>
+      </div>
+
+      <div>
+        <h3>Safari</h3>
+        <ol>
+          <li>Run <code>npm run safari</code> to generate the Xcode project</li>
+          <li>Open the generated project and set your signing team</li>
+          <li>Build and run, then enable the extension in Safari settings</li>
+          <li>Allow access on the sites where you want the bar</li>
+        </ol>
+        <p class="note">Safari requires every web extension to ship inside an app bundle. The converter wraps this folder without changing it.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Arc Bar</span>
+    <span class="dim">Manifest V3</span>
+    <span class="dim">No tracking, no network calls</span>
+  </footer>
+
+  <script src="defaults.js"></script>
+  <script src="bar-css.js"></script>
+  <script src="bar.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
