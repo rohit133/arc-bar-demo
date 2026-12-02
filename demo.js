@@ -87,3 +87,14 @@ window.addEventListener('keydown', function (e) {
     bar.focus()
   }
 })
+
+// Scroll reveal. IntersectionObserver, not a scroll listener: no reflow per frame.
+var seen = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) {
+    if (!e.isIntersecting) return
+    e.target.classList.add('seen')
+    seen.unobserve(e.target)
+  })
+}, { rootMargin: '0px 0px -12% 0px' })
+
+document.querySelectorAll('.reveal').forEach(function (el) { seen.observe(el) })

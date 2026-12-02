@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arc Bar — Privacy Policy</title>
+  <meta name="description" content="Arc Bar makes no network requests, collects nothing, and transmits nothing. Full privacy policy." />
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <nav class="island" aria-label="Primary">
+    <span class="wordmark">Arc Bar</span>
+    <div class="island-links"><a href="index.html">Back to Arc Bar</a></div>
+  </nav>
+
+  <header class="bay">
+    <span class="eyebrow">Last updated 2 December 2026</span>
+    <h1>Privacy Policy</h1>
+    <p class="lede">
+      Arc Bar collects nothing, transmits nothing and makes no network requests
+      of its own. This page explains what that means in detail.
+    </p>
+  </header>
+
+  <section class="band prose">
+    <h2>Summary</h2>
+    <p>
+      Arc Bar is a browser extension that searches your open tabs, bookmarks and
+      browsing history and shows the results to you. All of that happens inside
+      your browser. No data is sent to the developer or to any third party,
+      because the extension contains no code that makes a network request.
+    </p>
+
+    <h2>What Arc Bar reads</h2>
+    <ul>
+      <li><strong>Open tabs</strong> — title and URL, to list them as results and switch to one you pick.</li>
+      <li><strong>Bookmarks</strong> — title and URL, to search them. Read-only; Arc Bar never creates, edits or deletes a bookmark.</li>
+      <li><strong>Browsing history</strong> — title and URL of visited pages, to search them and to produce inline address completion. Read-only.</li>
+      <li><strong>Your settings</strong> — the hotkey you chose, your custom search keywords, and which sources you enabled.</li>
+    </ul>
+
+    <h2>What happens to it</h2>
+    <p>
+      Tab, bookmark and history results are assembled in memory when you type,
+      rendered into the overlay, and discarded when the overlay closes. They are
+      never written to a file, never stored by the extension, and never leave
+      your browser.
+    </p>
+    <p>
+      Your settings are stored with your browser's extension storage, inside
+      your own browser profile. If you have browser account sync enabled, your
+      browser may sync them between your own devices. That is your browser's
+      sync, under your account — the developer has no access to it.
+    </p>
+
+    <h2>What Arc Bar does not do</h2>
+    <ul>
+      <li>No network requests of its own, to any server, ever.</li>
+      <li>No analytics, telemetry, crash reporting or usage statistics.</li>
+      <li>No third-party scripts, SDKs, trackers, pixels or fonts loaded at runtime.</li>
+      <li>No account, sign-in, or server-side component of any kind.</li>
+      <li>No sale, sharing, licensing or transfer of your data to anyone.</li>
+      <li>No use of your data for advertising, profiling, or creditworthiness.</li>
+      <li>No use of your data for any purpose unrelated to the search box itself.</li>
+    </ul>
+
+    <h2>Permissions, and why each is required</h2>
+    <ul>
+      <li><code>tabs</code> — read open tab titles and URLs; switch to a selected tab.</li>
+      <li><code>bookmarks</code> — read bookmark titles and URLs to search them.</li>
+      <li><code>history</code> — read visited page titles and URLs to search them and complete addresses.</li>
+      <li><code>storage</code> — save your own settings in your browser profile.</li>
+      <li><code>scripting</code> — inject the overlay into the current page when you press the hotkey.</li>
+      <li><code>http://*/*</code> and <code>https://*/*</code> — so the overlay can open on any page you are viewing. Arc Bar does not read page content; it draws over the page.</li>
+    </ul>
+
+    <h2>Navigating to a result</h2>
+    <p>
+      When you open a result, your browser navigates to that address exactly as
+      it would if you had typed it. That request goes to the site you chose, not
+      through Arc Bar. A keyword search such as <code>g: weather</code> navigates
+      to that search engine's own results page, at which point that engine's
+      privacy policy applies.
+    </p>
+
+    <h2>Children</h2>
+    <p>
+      Arc Bar collects no personal information from anyone, including children
+      under 13.
+    </p>
+
+    <h2>Changes</h2>
+    <p>
+      If this policy changes, the updated version is published on this page with
+      a new date at the top. The extension's source is public, so any change in
+      behaviour is visible in its commit history.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions or reports:
+      <a href="https://github.com/rohit133/arc-bar/issues">open an issue on GitHub</a>.
+    </p>
+  </section>
+
+  <footer>
+    <span>Arc Bar</span>
+    <span class="dim">Manifest V3</span>
+    <a class="dim" href="index.html">Back to Arc Bar</a>
+  </footer>
+</body>
+</html>

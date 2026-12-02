@@ -3,87 +3,204 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Arc Bar</title>
-  <meta name="description" content="A command bar for your browser. Search open tabs, bookmarks and history from one input." />
+  <title>Arc Bar — one input for every tab, bookmark and page</title>
+  <meta name="description" content="A command bar for Chrome, Brave, Edge, Arc and Safari. Search every open tab, bookmark and page you have visited from one input. No network requests, no analytics, no account." />
+  <meta property="og:title" content="Arc Bar" />
+  <meta property="og:description" content="One input for every open tab, bookmark and page you have visited." />
+  <meta name="theme-color" content="#121110" />
   <link rel="stylesheet" href="demo.css" />
 </head>
 <body>
   <div class="ambient" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
-  <nav class="topbar">
+  <nav class="island" aria-label="Primary">
     <span class="wordmark">Arc Bar</span>
-    <span class="dim">Chromium and Safari extension</span>
+    <div class="island-links">
+      <a href="#features">Features</a>
+      <a href="#permissions">Permissions</a>
+      <a href="#install">Install</a>
+    </div>
+    <a class="cta cta-sm" href="#install">
+      Install
+      <span class="cta-orb" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
   </nav>
 
-  <header class="bay">
+  <header class="bay reveal">
+    <span class="eyebrow">Chromium &amp; Safari · Manifest V3</span>
     <h1>Every tab, bookmark and page you have seen. One input.</h1>
     <p class="lede">
-      One input for every open tab, bookmark and page you have visited.
-      Keyword shortcuts take you straight to Google, YouTube or GitHub.
-      Built for Chromium browsers and Safari.
+      Open tabs, bookmarks and history resolve into a single ranked list.
+      Addresses navigate, keywords search, and nothing you type ever leaves
+      your browser.
     </p>
-    <p class="press">Press <kbd>⌘</kbd><kbd>K</kbd> on any page</p>
+
+    <div class="actions">
+      <!-- ponytail: paste the Chrome Web Store URL here once the listing is live;
+           until then this anchors to the install section, which is never a dead link. -->
+      <a class="cta" href="#install">
+        Add to Chrome
+        <span class="cta-orb" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+      <a class="cta cta-ghost" href="#install">Safari</a>
+    </div>
+
+    <p class="press">
+      Free · Press <kbd>⌘</kbd><kbd>K</kbd> on any page
+    </p>
   </header>
 
-  <section class="stage" aria-label="Live demo">
-    <p class="caption">This is the real component. Type in it.</p>
-    <div id="bar"></div>
+  <section class="stage reveal" aria-label="Live demo">
+    <p class="caption">The real component, running on sample data. Type in it.</p>
+    <div class="bezel">
+      <div class="bezel-core">
+        <div id="bar"></div>
+      </div>
+    </div>
     <p class="caption dim">
-      Try <code>g: weather</code>, <code>gh: react</code>, or just start typing.
+      Try <code>g: weather</code>, <code>gh: react</code>, <code>localhost:3000</code>, or just start typing.
     </p>
   </section>
 
-  <section class="grid" aria-label="Features">
-    <article>
-      <h2>One input, every source</h2>
-      <p>Open tabs, bookmarks and history resolve into a single ranked list with duplicates collapsed. Results group under plain headings so you can see what you are looking at.</p>
-    </article>
-    <article>
-      <h2>Keyword search</h2>
-      <p>Type <code>g:</code> for Google, <code>y:</code> for YouTube, <code>gh:</code> for GitHub. Add your own in settings by pasting any search URL. Edit or remove them at any time.</p>
-    </article>
-    <article>
-      <h2>Filter without leaving the keyboard</h2>
-      <p>Arrow left and right to move between All, Tabs, Bookmarks and History. Arrow up and down to pick. Return to open. Escape to dismiss.</p>
-    </article>
-    <article>
-      <h2>Nothing leaves your browser</h2>
-      <p>No network requests, no analytics, no account. Your history and bookmarks are read locally and never transmitted. The overlay runs in a closed shadow root, so the page you are on cannot read what you type.</p>
-    </article>
-    <article>
-      <h2>Works inside frames</h2>
-      <p>The hotkey is answered even when focus sits in an embedded editor or composer, which is where most command bars quietly stop working.</p>
-    </article>
-    <article>
-      <h2>Yours to shape</h2>
-      <p>Rebind the in-page shortcut, choose which sources are searched, and replace the new tab page with the bar itself.</p>
-    </article>
+  <section class="band reveal" id="features" aria-label="Features">
+    <span class="eyebrow">What it does</span>
+    <h2 class="band-title">Built for the keyboard, not the mouse.</h2>
+
+    <div class="bento">
+      <article class="cell cell-wide">
+        <h3>One input, every source</h3>
+        <p>Open tabs, bookmarks and history resolve into a single ranked list with duplicates collapsed. Results group under plain headings, so you always know what you are looking at before you press Return.</p>
+      </article>
+      <article class="cell">
+        <h3>Inline completion</h3>
+        <p>Type <code>you</code> and it fills in <code>youtube.com</code>, with the added part selected. Drawn from your own history. No network request.</p>
+      </article>
+      <article class="cell">
+        <h3>Addresses navigate</h3>
+        <p><code>github.com/pulls</code> and <code>localhost:3000</code> go there. Anything with a space stays a search.</p>
+      </article>
+      <article class="cell">
+        <h3>Keyword search</h3>
+        <p><code>g:</code> Google, <code>y:</code> YouTube, <code>gh:</code> GitHub, <code>w:</code> Wikipedia. Add your own by pasting any search URL.</p>
+      </article>
+      <article class="cell cell-wide">
+        <h3>It works inside frames</h3>
+        <p>The hotkey is answered even when focus sits in an embedded editor or composer, which is where most command bars quietly stop working. The overlay renders on the extension's own origin, so the page underneath cannot read a single keystroke.</p>
+      </article>
+    </div>
   </section>
 
-  <section class="install" aria-label="Install">
-    <h2>Install</h2>
+  <section class="band reveal" aria-label="Keyboard">
+    <span class="eyebrow">Keys</span>
+    <h2 class="band-title">Nothing needs a pointer.</h2>
+    <div class="bezel">
+      <div class="bezel-core">
+        <table class="keys">
+          <tbody>
+            <tr><td><kbd>⌘</kbd><kbd>K</kbd></td><td>Open the overlay on the current page</td></tr>
+            <tr><td><kbd>⌘</kbd><kbd>⇧</kbd><kbd>K</kbd></td><td>Same, issued by the browser, for pages that swallow ⌘K</td></tr>
+            <tr><td><kbd>↑</kbd><kbd>↓</kbd></td><td>Move through results</td></tr>
+            <tr><td><kbd>←</kbd><kbd>→</kbd></td><td>Change section. → first accepts an inline completion</td></tr>
+            <tr><td><kbd>⌘</kbd><kbd>1</kbd>–<kbd>4</kbd></td><td>Jump to All, Tabs, Bookmarks, History</td></tr>
+            <tr><td><kbd>↵</kbd></td><td>Open the selected result</td></tr>
+            <tr><td><kbd>⌘</kbd><kbd>,</kbd></td><td>Open settings</td></tr>
+            <tr><td><kbd>esc</kbd></td><td>Dismiss</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band reveal" id="permissions" aria-label="Permissions">
+    <span class="eyebrow">Permissions</span>
+    <h2 class="band-title">Why each one is asked for.</h2>
+    <p class="band-lede">
+      Arc Bar requests five permissions and site access. Every one is load-bearing
+      for the search box, and none of the data they return is transmitted anywhere.
+      This is the same justification filed with the Chrome Web Store.
+    </p>
+
+    <div class="perms">
+      <article class="perm">
+        <code class="perm-key">tabs</code>
+        <p>Reads the title and URL of your open tabs so they can appear as results, and switches to one when you select it. Without it the Tabs section is empty.</p>
+      </article>
+      <article class="perm">
+        <code class="perm-key">bookmarks</code>
+        <p>Reads bookmark titles and URLs to search them. Read-only — Arc Bar never creates, edits or deletes a bookmark.</p>
+      </article>
+      <article class="perm">
+        <code class="perm-key">history</code>
+        <p>Reads visited page titles and URLs so you can jump back to a page you remember but did not bookmark. Also the source for inline completion. Read-only.</p>
+      </article>
+      <article class="perm">
+        <code class="perm-key">storage</code>
+        <p>Saves your settings — hotkey, custom search keywords, which sources to search. Stored in your browser profile and synced by your browser account if you have one.</p>
+      </article>
+      <article class="perm">
+        <code class="perm-key">scripting</code>
+        <p>Injects the overlay into the current page when you press the hotkey or click the toolbar icon. It is injected on demand, never ahead of time.</p>
+      </article>
+      <article class="perm">
+        <code class="perm-key">host permissions</code>
+        <p><code>http://*/*</code> and <code>https://*/*</code>, because a command bar that only opens on some sites is not a command bar. Arc Bar reads nothing from the page it mounts on — it only draws over it.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band reveal" aria-label="Privacy">
+    <span class="eyebrow">Privacy</span>
+    <h2 class="band-title">It makes no network requests. At all.</h2>
+    <div class="claims">
+      <div class="claim"><span class="claim-no">No</span><p>network requests of its own — the extension never phones home, because there is no home</p></div>
+      <div class="claim"><span class="claim-no">No</span><p>analytics, telemetry, crash reporting or third-party scripts</p></div>
+      <div class="claim"><span class="claim-no">No</span><p>account, sign-in or server-side anything</p></div>
+      <div class="claim"><span class="claim-no">No</span><p>selling, sharing or transfer of your data — there is no data to sell</p></div>
+    </div>
+    <p class="band-lede">
+      Your tabs, bookmarks and history are read locally, shown to you, and
+      discarded when the overlay closes. Opening a result navigates normally.
+      <a href="privacy.html">Read the full privacy policy</a>.
+    </p>
+  </section>
+
+  <section class="band reveal" id="install" aria-label="Install">
+    <span class="eyebrow">Install</span>
+    <h2 class="band-title">Two minutes, no build step.</h2>
 
     <div class="cols">
-      <div>
-        <h3>Chrome, Brave, Edge, Arc</h3>
-        <ol>
-          <li>Open <code>chrome://extensions</code></li>
-          <li>Turn on <strong>Developer mode</strong></li>
-          <li>Choose <strong>Load unpacked</strong> and select the project folder</li>
-          <li>Set your shortcuts at <code>chrome://extensions/shortcuts</code></li>
-        </ol>
-        <p class="note">Chromium ignores suggested keys for an extension that has already registered one, so set them by hand the first time.</p>
+      <div class="bezel">
+        <div class="bezel-core pad">
+          <h3>Chrome, Brave, Edge, Arc</h3>
+          <p class="sub">Windows, macOS and Linux</p>
+          <p class="pending">Private Web Store listing. Testers install from a direct link — no developer mode, no folder to keep on disk.</p>
+          <ol>
+            <li>Open the Chrome Web Store link you were sent</li>
+            <li>Choose <strong>Add to Chrome</strong>, then confirm the permissions</li>
+            <li>Set your keys at <code>chrome://extensions/shortcuts</code></li>
+          </ol>
+          <p class="note">One click, no developer mode, no folder to keep on disk. Chromium ignores a manifest's suggested keys for an extension that has already registered one, so step 3 is not optional on a reinstall.</p>
+        </div>
       </div>
 
-      <div>
-        <h3>Safari</h3>
-        <ol>
-          <li>Run <code>npm run safari</code> to generate the Xcode project</li>
-          <li>Open the generated project and set your signing team</li>
-          <li>Build and run, then enable the extension in Safari settings</li>
-          <li>Allow access on the sites where you want the bar</li>
-        </ol>
-        <p class="note">Safari requires every web extension to ship inside an app bundle. The converter wraps this folder without changing it.</p>
+      <div class="bezel">
+        <div class="bezel-core pad">
+          <h3>Safari</h3>
+          <p class="sub">macOS, Safari 16.4 or later, Xcode required</p>
+          <ol>
+            <li>Clone the repository and run <code>npm run safari</code></li>
+            <li>Open the generated Xcode project and set your signing team on both targets</li>
+            <li>Build and run once to register the extension</li>
+            <li>Safari → Settings → Extensions → enable <strong>Arc Bar</strong></li>
+            <li>Set site access to <strong>Always Allow</strong></li>
+          </ol>
+          <p class="note">Safari loads a web extension only from inside a signed app bundle, which is what Xcode's converter produces. There is no unpacked-folder equivalent. Without an Apple developer team, enable Develop → Allow Unsigned Extensions, which resets on each Safari restart.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -92,6 +209,7 @@
     <span>Arc Bar</span>
     <span class="dim">Manifest V3</span>
     <span class="dim">No tracking, no network calls</span>
+    <a class="dim" href="privacy.html">Privacy</a>
   </footer>
 
   <script src="defaults.js"></script>
